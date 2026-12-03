@@ -6,7 +6,7 @@ The caller selects the original composite and supplies its canonical serialized 
 
 ## Reproduce the ID from a block file
 
-From the Vive repository root, [create and save the sample blocks](../genesis_block/README.md#create-a-two-field-document) through the end of “Save the blocks for inspection.” In the same shell, build the reader and pass the binary parent file.
+From the root of the [port checkout](../../../README.md), [create and save the sample blocks](../genesis_block/README.md#create-a-two-field-document) through the end of “Save the blocks for inspection.” In the same shell, build the reader and pass the binary parent file.
 
 ```sh
 src=ports/defradb/genesis_identity

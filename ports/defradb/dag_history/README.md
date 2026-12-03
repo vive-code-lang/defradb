@@ -4,7 +4,7 @@ Given a root CID and a set of block files, [`history.py`](history.py) prints the
 
 ## Walk a three-block document
 
-From the Vive repository root, [create and save the sample blocks](../genesis_block/README.md#create-a-two-field-document) through the end of “Save the blocks for inspection.” In the same shell, use the resulting `parent` CID and `blocks` directory.
+From the root of the [port checkout](../../../README.md), [create and save the sample blocks](../genesis_block/README.md#create-a-two-field-document) through the end of “Save the blocks for inspection.” In the same shell, use the resulting `parent` CID and `blocks` directory.
 
 ```sh
 src=ports/defradb/dag_history

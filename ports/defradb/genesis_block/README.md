@@ -6,7 +6,7 @@ The tools here construct unsigned, unencrypted blocks in memory. The database ca
 
 ## Create a two-field document
 
-Run from the Vive repository root with the [Core toolchain](../../../core/README.md) and Clang. The build produces `create`, `update`, `increment` and `delete` in a temporary directory. Keep the shell open for the following examples.
+Run from the root of the [port checkout](../../../README.md) with the [pinned compiler](../../../docs/compiler.md) and Clang. The build produces `create`, `update`, `increment` and `delete` in a temporary directory. Keep the shell open for the following examples.
 
 Build the native exporter once with `(cd core && lake build nativeC)`.
 

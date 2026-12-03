@@ -11,10 +11,9 @@
 
 ## Run
 
-From the Vive root on Linux, use the [Core toolchain](../../../core/README.md), Clang, `ar` and Python 3. The build script creates its output directory. The exporter grants foreign calls to `stdio.vive`. [Build script](build.sh)
+On Linux, build `nativeC` and run the client from the DefraDB port root. The build script creates its output directory. The exporter grants foreign calls to `stdio.vive`. [Compiler setup](../../../docs/compiler.md) · [Build script](build.sh)
 
 ```sh
-(cd core && lake build nativeC)
 src=ports/defradb/bootstrap_typed_client
 work=$(mktemp -d)
 sh "$src/build.sh" "$PWD/core" "$work/build"

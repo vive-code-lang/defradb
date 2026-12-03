@@ -4,7 +4,7 @@ DefraDB hashes the serialized DAG-CBOR bytes to obtain a block digest. The [CID 
 
 ## Hash stdin
 
-From the Vive repository root, build the [C example](example.c) with the [Core toolchain](../../../core/README.md) and a C11 compiler. `printf` supplies the three bytes `abc` without a newline.
+From the root of the [port checkout](../../../README.md), build the [C example](example.c) with the [pinned compiler](../../../docs/compiler.md) and a C11 compiler. `printf` supplies the three bytes `abc` without a newline.
 
 Build the native exporter once with `(cd core && lake build nativeC)`.
 
@@ -32,7 +32,7 @@ Allocate a separate 104-byte writable context for each active stream. The contex
 
 ## Using native compression
 
-From the same shell, add the module substitution and assembly permission to the export. Then rerun the `cc` and `printf` lines above. The [selected implementation](native_block.vive) uses [SHA-256 instructions](../../../core/std/native/sha256.vive) on supported processors and checked rounds on other processors. The context layout and streaming calls are identical. Explicit `sha256_update_native` and `sha256_final_native` callers import [`native.vive`](native.vive) with the same assembly permission.
+From the same shell, add the module substitution and assembly permission to the export. Then rerun the `cc` and `printf` lines above. The [selected implementation](native_block.vive) uses [SHA-256 instructions](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/core/std/native/sha256.vive) on supported processors and checked rounds on other processors. The context layout and streaming calls are identical. Explicit `sha256_update_native` and `sha256_final_native` callers import [`native.vive`](native.vive) with the same assembly permission.
 
 ```sh
 core/.lake/build/bin/nativeC export-many "$src/sha256.vive" "$out" \

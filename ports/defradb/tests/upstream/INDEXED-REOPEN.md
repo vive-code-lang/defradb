@@ -4,17 +4,24 @@ This probe checks whether a secondary index still points to the right documents 
 
 ## Run one engine
 
-Start in the Vive repository root with Python 3.11+. Set `binary` to a stock executable, `revision` to its full 40-character source commit, and `source_state` to `clean`, `modified` or `unknown` according to the build. Set `engine` to `go` for Badger or `rust` for Regolith. The runner starts and stops local servers and creates the store in a new output directory. [Replay driver](indexed_reopen_stock.py)
+Start in the DefraDB port repository root with Python 3.11+. The following commands download the Rust v0.20.0 release for Linux x86-64, start three successive local servers on a temporary Regolith store and inspect the postings between runs. [Replay driver](indexed_reopen_stock.py)
 
 ```sh
-d=ports/defradb/tests/upstream
 work=$(mktemp -d)
+asset=defra_v0.20.0_linux_amd64.tar.gz
+curl -fsSL "https://github.com/sourcenetwork/defradb.rs/releases/download/v0.20.0/$asset" -o "$work/$asset"
+tar -xzf "$work/$asset" -C "$work" defra
+binary=$work/defra
+revision=27342659b06960e3a3f86c2c8117aa86755e0198
+source_state=unknown
+engine=rust
+d=ports/defradb/tests/upstream
 python3 "$d/indexed_reopen_stock.py" "$binary" --engine "$engine" \
   --source-revision "$revision" --source-state "$source_state" \
   --posting-observer "$d/${engine}_index_postings.py" --output "$work/$engine"
 ```
 
-Repeat with the other engine’s executable and source metadata. Supply each build flag with `--build-flag=FLAG` when known. Use `--rust-workers COUNT` only with Rust binaries that accept `--workers`. The runner records the source identity supplied by the caller and measures the executable digest before and after replay.
+To compare another build, set `binary` to its stock executable, `revision` to its full 40-character source commit, and `source_state` to `clean`, `modified` or `unknown` according to the build. Set `engine` to `go` for Badger or `rust` for Regolith and run the `python3` command with a fresh output directory. Supply each build flag with `--build-flag=FLAG` when known. Use `--rust-workers COUNT` only with Rust binaries that accept `--workers`. The runner records the source identity supplied by the caller and measures the executable digest before and after replay.
 
 | Exit status after replay | What to inspect in `report.json` |
 | --- | --- |

@@ -1,10 +1,10 @@
 # Estimate the HTTP cost of byte comparisons in backward pages
 
-Two studies changed the byte comparison used by a scanned DefraDB page. The first replaced a scalar comparison with an eight-byte comparison. The second removed four bounds checks from the generated word comparator. Across the three scanned query sizes, all six paired interquartile ranges for request time included parity. The word comparator added 320 bytes to the complete server’s executable text, and removing the checks recovered 128 bytes. [Library source and Lean checks](../../../../core/bench/byte-order/README.md)
+Two studies changed the byte comparison used by a scanned DefraDB page. The first replaced a scalar comparison with an eight-byte comparison. The second removed four bounds checks from the generated word comparator. Across the three scanned query sizes, all six paired interquartile ranges for request time included parity. The word comparator added 320 bytes to the complete server’s executable text, and removing the checks recovered 128 bytes. [Library source and Lean checks](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/core/bench/byte-order/README.md)
 
 ## Recompute the paired ratios
 
-From the Vive repository root, use Python 3.8+ to read the [recorded block medians](blocks.tsv). The [summary script](summarize.py) needs only the standard library.
+Run the summary script from the root of this port with Python 3.8+. It reads the recorded block medians using only the standard library. [Block medians](blocks.tsv) · [Summary script](summarize.py)
 
 ```sh
 python3 ports/defradb/bench/page_comparison/summarize.py

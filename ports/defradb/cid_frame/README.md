@@ -16,7 +16,7 @@ The codec takes two bytes because it uses unsigned LEB128. The hash code and dig
 
 ## Call the writer
 
-Use `--cid-frame-core core` in the [Rust port](../integration.md#build-the-port) for binary block and head keys. `--dag-cbor-cid-core core` also uses the writer inside tagged block links. To compile just the C worker, run from the Vive repository root.
+Use `--cid-frame-core core` in the [Rust port](../integration.md#build-the-port) for binary block and head keys. `--dag-cbor-cid-core core` also uses the writer inside tagged block links. To compile just the C worker, run from the root of the [port checkout](../../../README.md).
 
 ```sh
 (cd core && lake build nativeC)

@@ -4,7 +4,7 @@
 
 ## Build the port
 
-Start in the Vive root with Python 3.11+, the [Core toolchain](../../core/README.md#try-it), Clang, `ar`, Git and stable Rust. The [upstream workspace](https://github.com/sourcenetwork/defradb.rs/blob/76e33a06a85d4e5108a59f2aac92070df70e51de/Cargo.toml) requires Rust 1.98 or newer. Cargo needs access to the locked dependencies or a populated cache.
+Start in the port repository root with the [compiler prerequisites](../../docs/compiler.md) and stable Rust. The [upstream workspace](https://github.com/sourcenetwork/defradb.rs/blob/76e33a06a85d4e5108a59f2aac92070df70e51de/Cargo.toml) requires Rust 1.98 or newer. Cargo needs access to the locked dependencies or a populated cache.
 
 Set `upstream` to a local Git repository containing the Rust revision below. If you need a copy, clone [sourcenetwork/defradb.rs](https://github.com/sourcenetwork/defradb.rs). The installer reads from that repository and writes a new sparse checkout in its second argument. Keep the shell variables for the following examples.
 
@@ -14,7 +14,7 @@ pin=76e33a06a85d4e5108a59f2aac92070df70e51de
 work=$(mktemp -d)
 port=ports/defradb
 probes=$port/tests/upstream
-(cd core && lake build surfaceCompiler nativeC)
+./dev build surfaceCompiler nativeC
 python3 "$port/port.py" "$upstream" "$work/ported"
 (cd "$work/ported" && cargo build --locked --profile super-dev -p cli --bin defra --target-dir target)
 candidate="$work/ported/target/super-dev/defra"
@@ -37,7 +37,7 @@ stock="$work/stock/target/super-dev/defra"
 python3 "$probes/cursor_pages.py" "$stock" "$candidate"
 ```
 
-The second argument adds a comparison of the complete page responses, including the cursor tokens, to the assertions in the one-binary run. For other operations, choose the probe that observes the changed behavior. Run from the Vive root in the same shell.
+The second argument adds a comparison of the complete page responses, including the cursor tokens, to the assertions in the one-binary run. For other operations, choose the probe that observes the changed behavior. Run from the port repository root in the same shell.
 
 | Behavior to check | Command |
 | --- | --- |
@@ -66,7 +66,7 @@ python3 "$port/port.py" "$upstream" "$work/query-check" --check query
 | `docid` | Core and document crates plus DB ID mappings, accepted text encodings and the order of parser errors. |
 | `db` | GraphQL queries on stored documents, heads, schema validation, prepared writes, limit pushdown and unique-index conflicts. Surface streams and view truncation have additional tests when enabled. |
 
-For a direct ABI check, run `make PYTHON=python3 test-defradb-unit test-defradb-bindings` from the Vive root. These targets exercise the [borrowed query frame](native_query/borrowed.vive) and the [copied limit](limit/native.vive) and [cursor](cursor/native.vive) exports. The five-word limit frame returns stop, skip or emit. The four-word cursor frame returns indexed fill, scanned fill, emit or drain. A populated cursor in its forward-only skip state refuses. The copied controls also exercise allocation failure. The integrated query nodes use the direct scalar bindings described below. [Binding fixtures](tests/bindings/) · [Historical frame measurements](../../core/bench/read-span/HOST.md)
+For a direct ABI check, run `make PYTHON=python3 test-defradb-unit test-defradb-bindings` from the port repository root. These targets exercise the [borrowed query frame](native_query/borrowed.vive) and the [copied limit](limit/native.vive) and [cursor](cursor/native.vive) exports. The five-word limit frame returns stop, skip or emit. The four-word cursor frame returns indexed fill, scanned fill, emit or drain. A populated cursor in its forward-only skip state refuses. The copied controls also exercise allocation failure. The integrated query nodes use the direct scalar bindings described below. [Binding fixtures](tests/bindings/) · [Historical frame measurements](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/core/bench/read-span/HOST.md)
 
 ## Where Rust calls Vive
 
@@ -81,7 +81,7 @@ For the default profile the installer writes C and generated Rust modules under 
 | [Last-write-wins merge](lww/merge.vive) | Request reads, compare unsigned priorities and incoming bytes, choose rejection, replacement or deletion. | Validate the delta, encode keys and priorities, execute the operations in the caller's transaction. |
 | [Counter delta](counter_delta/checked.vive) | Decode a big-endian Int64, Float32 or Float64 increment, check its kind and the positive-only rule. | Construct the numeric value or error, perform arithmetic and persist the result. |
 | [Field validation](field_validation/) | Distinguish missing, null, incompatible and incorrectly sized fields, including scalar-array elements. | Walk the schema, check relations and construct public errors. |
-| [Storage keys](uvarint/) | Encode an ascending unsigned integer or read its width and value. | Append bytes, return the remaining slice and supply signed wrappers and errors. [Surface fixture](../../surface/tests/algorithms/storage-uvarint/README.md) |
+| [Storage keys](uvarint/) | Encode an ascending unsigned integer or read its width and value. | Append bytes, return the remaining slice and supply signed wrappers and errors. [Surface fixture](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/surface/tests/algorithms/storage-uvarint/README.md) |
 | [Head priority](head_priority/decode.vive) and [head sets](head_set/) | Decode a legacy height, determine which heads are live and compose updates. | Migrate heads on open, retain the full priority, encode operands and commit to Regolith. |
 | [Stale unique holder](stale_unique/action.vive) and [unique deletion](unique_delete/action.vive) | Decide whether a holder can be reused and whether a shared slot belongs to the deleting document. | Read the holder, document and tombstone as requested. Build a document-specific key for nulls and delete the selected posting. |
 | [Document ID](docid/parse.vive) and [create admission](create_admission/admission.vive) | Parse the version and UUID span, order collision checks and distinguish a live document from a tombstone. | Decode multibase, format errors, read and write mappings, register the document and its owner. |
@@ -91,11 +91,11 @@ The installer also applies a [Rust write-policy patch](document_writes/upstream.
 
 ## Select a replacement
 
-Pass these options when creating a new checkout. Paths such as `core` and `surface` are relative to the Vive root. `--native-c PATH` overrides the emitter for the default bindings. Each `--…-core core` selects the built Core directory for that additional archive.
+Pass these options when creating a new checkout. Paths such as `core` and `surface` are relative to the port repository root and point to the pinned Vive sources. `--native-c PATH` overrides the emitter for the default bindings. Each `--…-core core` selects the built Core directory for that additional archive.
 
 | Option | Operation added to the port |
 | --- | --- |
-| `--native-core core` | [Rank filter indexes](index_ranker/rank.vive), construct [document-index keys](doc_index_key/key.vive), compare public IDs for [replicated unique conflicts](unique_index/compare.vive) and check deletion ownership with [byte equality](../../core/std/byte_order.vive). |
+| `--native-core core` | [Rank filter indexes](index_ranker/rank.vive), construct [document-index keys](doc_index_key/key.vive), compare public IDs for [replicated unique conflicts](unique_index/compare.vive) and check deletion ownership with [byte equality](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/core/std/byte_order.vive). |
 | `--surface surface` with `--native-core core` | Apply [scalar-array compatibility](surface/array_compatible.vive) and [autocommit stream lifetime](surface/doc_stream_action.vive). A row or pull error keeps the stream open. EOF, explicit close or Drop releases it. Rust destroys the stream before discarding the transaction. |
 | `--cid-frame-core core`, `--cid-parse-core core`, `--cid-text-core core` | Independently select [binary CID writing](cid_frame/README.md), [binary key parsing](cid_parse/README.md) and [CIDv1 base32 text](cid_text/). Rust retains storage prefixes, typed CID construction and CIDv0 base58. |
 | `--dag-cbor-head-core core`, `--dag-cbor-cid-core core` | Emit [canonical item heads](dag_cbor_head/README.md) or [binary CID links](dag_cbor_cid/upstream.patch) in blocks. The link option also enables the frame writer. Rust retains map ordering and tag 42 framing. |
@@ -135,10 +135,10 @@ These switches install explicit corrections or Go-compatible behavior. To test o
 
 The following distinctions matter when choosing an oracle. The Rust baseline throughout is the installer pin. Go revisions identify separate observations.
 
-- **Pagination.** A direct `LimitNode(Some(0))` stops before polling. The GraphQL planner interprets `limit: 0` as unlimited. At the pin a rank index can cap candidates before access checks. For four rows with A and D visible, both stock and integrated Rust returned A and D before indexing and only A after indexing for `limit: 2`. The unbounded query returned both. [Reproduction and cursor controls](../../docs/vive/research/defradb-2026-10-25/independent-controls.md#2-ordinary-limitoffset-and-cursor-pagination-differ)
+- **Pagination.** A direct `LimitNode(Some(0))` stops before polling. The GraphQL planner interprets `limit: 0` as unlimited. At the pin a rank index can cap candidates before access checks. For four rows with A and D visible, both stock and integrated Rust returned A and D before indexing and only A after indexing for `limit: 2`. The unbounded query returned both. [Reproduction and cursor controls](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/docs/vive/research/defradb-2026-10-25/independent-controls.md#2-ordinary-limitoffset-and-cursor-pagination-differ)
 - **Pattern matching.** On a scan, negated LIKE accepts null and non-string rows. Index evaluation filters them out. Rust `_ilike: "A%B"` matches `ab` and `AB` with and without the index. Go `a19570c8`, `53f0e76a` and `c4b4e2c6` returned both on a scan and zero on the indexed path. Go `a19570c8` also rejected `xyz` against `%` and `abc` against `a%b%c`, and accepted `aba` against `aba%aba`. Rust and Vive gave the opposite answers for these three patterns. [Indexed probe](tests/upstream/indexed_like.py) · [Rust differential](like/differential.rs)
 - **Merges.** On equal LWW priorities, strictly greater bytes win. Applying an empty value deletes the stored value. A later nonempty value at that priority can resurrect it. A child arriving before its parent marks the parent superseded. Adding the parent consumes the marker and leaves the child live. Re-adding a live head preserves its first priority. [Merge transaction tests](lww/transactions.rs) · [Head-set operations](head_set/)
 - **Storage keys and heights.** The ascending codec emits `00` for zero and `F9 08 F0` for 2288, and accepts `F8 00` for zero. Rust's separate `storage::encoding` emits `88` for zero. Legacy block-head priorities use seven-bit LEB128. At EOF Rust migration keeps accumulated low bits and at byte eleven it returns zero. The two pinned Go HeadSet readers reject truncated or overflowing heights. Modern typed head sets have their own stricter decoder. [Key fixture](tests/upstream/uvarint.rs) · [Migration fixture](tests/upstream/head_priority.rs)
 - **Document IDs.** The ID version has its own LEB128 prefix. Rust takes the UUID from offset 1 for an overlong encoding of version 1. It rejects version 65,537 with `InvalidVersion(1)`. Go `a19570c8` accepts it after narrowing. A canonical version-1 ID occupies 17 bytes in Rust and 19 in that Go revision. [ID fixture](tests/upstream/docid.rs)
 
-[DefraDB guide](README.md) · [Upstream provenance and notices](../../docs/licensing.md#retained-upstream-research-material)
+[DefraDB guide](README.md) · [Upstream provenance and notices](../../docs/licensing.md)

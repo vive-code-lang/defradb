@@ -4,7 +4,7 @@
 
 ## Build and try a lookup
 
-Run from the Vive repository root with the [Core toolchain](../../../core/README.md), a C11 compiler and Python 3.
+Run from the root of the [port checkout](../../../README.md) with the [pinned compiler](../../../docs/compiler.md), a C11 compiler and Python 3.
 
 ```sh
 (cd core && lake build nativeC)

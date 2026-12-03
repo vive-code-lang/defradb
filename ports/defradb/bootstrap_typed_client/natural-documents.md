@@ -11,10 +11,9 @@ A binding identifies one collection version and one or two named fields of kind 
 
 ## Create, patch and reopen
 
-From the Vive root on Linux, use the [Core toolchain](../../../core/README.md), Clang, `ar` and Python 3. If you already built the [typed client](README.md#run), reuse its `src` and `client` variables.
+On Linux, build `nativeC` and run the example from the DefraDB port root. If you already built the typed client, reuse its `src` and `client` variables. [Compiler setup](../../../docs/compiler.md) · [Typed client](README.md#run)
 
 ```sh
-(cd core && lake build nativeC)
 src=ports/defradb/bootstrap_typed_client
 work=$(mktemp -d)
 sh "$src/build.sh" "$PWD/core" "$work/build"

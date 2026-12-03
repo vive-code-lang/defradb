@@ -6,12 +6,15 @@ An LZ4 match can copy more bytes than the distance back to its starting point. S
 
 ## Check the copy
 
-From the Vive repository root, build the [Core compiler](../../../core/README.md) and run the [overlap regression](../../../core/tests/integration/loop_qualification/overlap.py) with Python 3 and a C11 compiler. It exercises the LZ4 entry with a three-byte seed and match lengths from 16 through 128 bytes. The [benchmark case](../../../benchmarks/cases/ports/defradb/db_regolith_match/README.md) checks four match distances and a short destination.
+Follow the [repository setup](../../../README.md) to get the pinned Vive compiler. From the DefraDB port's root, run the same `AB` copy through the Core interpreter and the compiled worker.
 
 ```sh
-(cd core && lake build nativeC)
-python3 core/tests/integration/loop_qualification/overlap.py
+(cd core && lake build vive)
+core/.lake/build/bin/vive opt probe ports/defradb/regolith_lz4/expand.vive expand_match \
+  -- hex:4142000000000000 0 6 2
 ```
+
+Look for `"match": true`. Both calls return cursor 8 and the bytes `[65, 66, 65, 66, 65, 66, 65, 66]`. Try `hex:4142000000` to shorten the destination to five bytes. Both calls take the error exit with `ABABA` in the buffer.
 
 ## Integrate with the safe decoder
 
@@ -19,11 +22,12 @@ Rust DefraDB at `76e33a06` uses Regolith 0.2.1 at `3c360708`. Regolith calls `lz
 
 For size-prefixed decoding with `safe-encode` and `safe-decode` enabled, the sink reserves the declared capacity and advances the vector length as bytes become initialized. It appends literals and disjoint matches directly. For an overlapping match, it initializes the destination range before handing the slice to the bridge.
 
-Set `lz4` to the directory containing a clean unpacked `lz4_flex-0.11.6` crate. From the Vive repository root, prepare a patched copy and compile the native object.
+Set `lz4` to the directory containing a clean unpacked `lz4_flex-0.11.6` crate. From the DefraDB port's root, prepare a patched copy and compile the native object.
 
 ```sh
 src="$PWD/ports/defradb/regolith_lz4"
 out=$(mktemp -d)
+(cd core && lake build nativeC)
 cp -R "$lz4" "$out/lz4_flex"
 cp -R "$src/bridge" "$out/lz4_flex/vive-regolith-lz4"
 (cd "$out/lz4_flex" && git apply "$src/upstream.patch")
@@ -44,4 +48,4 @@ At Vive `f13ca28b`, the study counted guest instructions inside the decoder loop
 | Initialized prefix, checked Vive match compiled by Clang | 258,605 |
 | Tuned safe Rust with `extend_from_within` | 249,546 |
 
-Keeping the scalar Rust match and changing the initialization policy saved 172,026 instructions on those blocks. Substituting the checked match saved another 2,187. For current time per copied byte on constructed matches, use the [benchmark protocol](../../../benchmarks/cases/ports/defradb/db_regolith_match/README.md).
+Keeping the scalar Rust match and changing the initialization policy saved 172,026 instructions on those blocks. Substituting the checked match saved another 2,187. The [Vive benchmark at `5902f13e7b`](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/benchmarks/cases/ports/defradb/db_regolith_match/README.md) measures time per copied byte at four constructed match distances.

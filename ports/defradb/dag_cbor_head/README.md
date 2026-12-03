@@ -13,7 +13,7 @@ For a negative integer `n`, supply `−1 − n`. Arguments through 23 fit inside
 
 ## Build the writer
 
-From the Vive repository root, compile the standalone C worker.
+From the root of the [port checkout](../../../README.md), compile the standalone C worker.
 
 ```sh
 (cd core && lake build nativeC)

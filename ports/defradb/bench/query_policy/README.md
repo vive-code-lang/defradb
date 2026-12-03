@@ -22,9 +22,9 @@ Use `prepare.py` for this comparison. The general [port installer](../../port.py
 
 ## Harness and execution stages
 
-Run the shell blocks from the Vive repository root on Linux. Use Python 3.12, Lean 4.19.0, Clang 18.1.3, `ar`, `taskset` and a Rustup `stable` toolchain reporting Rust 1.99.1. The [builder](run.py) checks the Rust version and builds with Cargo’s locked, offline release profile. Populate the Cargo cache for the pinned DefraDB lockfile and install the upstream native build dependencies first. Use `--cargo-home PATH` on both build stages if the cache lives outside the default location.
+Run the shell blocks from the root of this port on Linux. Use Python 3.12, Lean 4.19.0, Clang 18.1.3, `ar`, `taskset` and a Rustup `stable` toolchain reporting Rust 1.99.1. The [builder](run.py) checks the Rust version and builds with Cargo’s locked, offline release profile. Populate the Cargo cache for the pinned DefraDB lockfile and install the upstream native build dependencies first. Use `--cargo-home PATH` on both build stages if the cache lives outside the default location.
 
-Set `defradb_rs` to the absolute path of a Rust DefraDB repository containing the pinned commit. The Vive checkout also needs the pinned Git object. These commands extract the inputs into a fresh scratch directory and build the exporters from the frozen Core source. Keep the same shell for the later stages.
+Set `defradb_rs` to the absolute path of a Rust DefraDB repository containing the pinned commit. At the study’s Vive revision, the policy and Core lived together in the language repository. Fetch that revision into scratch to build its exporters and extract the policy they compiled. The runner itself comes from this port. Keep the same shell for the later stages.
 
 ```sh
 d=ports/defradb/bench/query_policy
@@ -33,7 +33,9 @@ rust_pin=76e33a06a85d4e5108a59f2aac92070df70e51de
 vive_pin=c2be66d2fd9df4b24655e6d41ffdbdf43d6b28b3
 git rev-parse HEAD > "$work/runner-revision"
 git -C "$defradb_rs" archive "$rust_pin" > "$work/rust.tar"
-git archive "$vive_pin" core ports/defradb > "$work/vive.tar"
+git init --bare "$work/vive-history.git"
+git -C "$work/vive-history.git" fetch --depth 1 https://github.com/vive-code-lang/vive.git "$vive_pin"
+git -C "$work/vive-history.git" archive "$vive_pin" core ports/defradb > "$work/vive.tar"
 mkdir "$work/exporters"
 tar -xf "$work/vive.tar" -C "$work/exporters"
 (cd "$work/exporters/core" && lake build nativeC nativeRust)

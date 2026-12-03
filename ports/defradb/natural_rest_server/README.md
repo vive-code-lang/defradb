@@ -4,10 +4,10 @@
 
 ## Build and start
 
-From the Vive root on Linux, use the [Core toolchain](../../../core/README.md), Clang, `ar` and Python 3.11 or newer. The build script creates its output directory. Keep the executable with its `http/` shared library. [Build script](build.sh)
+Start at the root of this repository on Linux with the Vive submodule initialized, the pinned Lean toolchain, Clang, `ar` and Python 3.11 or newer. The build script creates its output directory. Keep the executable with its `http/` shared library. [Compiler setup](../../../docs/compiler.md) · [Build script](build.sh)
 
 ```sh
-(cd core && lake build nativeC)
+./dev build nativeC
 src=ports/defradb/natural_rest_server
 work=$(mktemp -d)
 "$src/build.sh" "$PWD/core" "$work/build"
@@ -106,7 +106,7 @@ python3 -B ports/defradb/natural_json/test_value_span.py "$work/parser_checks.so
 
 ## Check a GraphQL point plan while editing
 
-From the Vive root with `nativeC` built, compare the request parser, plan opener and validator with an independent oracle for `Book { year: Int title: String }`. The probe checks field selections, source order within alias groups, borrowed name bytes and ordered conflicts in process. Success reports `"qualified": true`.
+From the repository root with `nativeC` built, compare the request parser, plan opener and validator with an independent oracle for `Book { year: Int title: String }`. The probe checks field selections, source order within alias groups, borrowed name bytes and ordered conflicts in process. Success reports `"qualified": true`.
 
 ```sh
 probe=$(mktemp -d)

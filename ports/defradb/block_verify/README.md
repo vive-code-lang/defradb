@@ -4,7 +4,7 @@
 
 ## Exercise both checks
 
-From the Vive repository root, set `upstream` to a local `defradb.rs` checkout containing the [pinned revision](../port.py). The materializer clones it into a new directory. Use the checkout’s Rust toolchain for the two Cargo tests.
+From the root of the [port checkout](../../../README.md), set `upstream` to a local `defradb.rs` checkout containing the [pinned revision](../port.py). The materializer clones it into a new directory. Use the checkout’s Rust toolchain for the two Cargo tests.
 
 ```sh
 (cd core && lake build surfaceCompiler nativeC)

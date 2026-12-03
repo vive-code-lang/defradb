@@ -6,7 +6,7 @@ To exercise Vive inside the upstream database, build the [Rust integration](inte
 
 ## Run
 
-The smallest check of the local service runs its GraphQL point planner in process. From the Vive root, use Python 3.11+, the [Core toolchain](../../core/README.md#try-it), Clang and `ar`. Run `./dev build` once to build the compiler.
+From the port repository root, [prepare the compiler](../../docs/compiler.md). The following command builds the service’s GraphQL point planner and tests it in a C client.
 
 <!-- vive:run -->
 ```sh
@@ -33,4 +33,4 @@ When a query changes after adding an index, compare the same data and access pol
 
 The [number conversion fixture](bench/number_projection/README.md) checks the binary64 bits that sorting receives. The [query-policy study](bench/query_policy/README.md) and [backward-pagination study](bench/page_comparison/README.md) report timing and size for their recorded builds. Consult the study's revision and timing boundary before reusing a measurement.
 
-For a new replacement, document its public caller, the operation Vive performs, the remaining host work and a command that exercises the path. Link it from the relevant task above. [Porting guide](../README.md) · [Documentation standards](../../docs/documentation.md) · [Upstream notices](../../docs/licensing.md#retained-upstream-research-material)
+For a new replacement, document its public caller, the operation Vive performs, the remaining host work and a command that exercises the path. Link it from the relevant task above. [Capture and replay a request](../observations.md) · [Vive documentation standards](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/docs/documentation.md) · [Upstream notices](../../docs/licensing.md)

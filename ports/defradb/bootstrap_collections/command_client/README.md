@@ -4,13 +4,12 @@
 
 ## Build and write a row
 
-Run from the Vive root using the [Core toolchain](../../../../core/README.md) and Clang. The build compiles the registry and session from Vive. Only the `stdio.vive` module receives the two scalar foreign functions for terminal I/O. [Build script](build.sh)
+With `nativeC` built, run the terminal client from the DefraDB port root. The build compiles the registry and session from Vive. Only the `stdio.vive` module receives the two scalar foreign functions for terminal I/O. [Compiler setup](../../../../docs/compiler.md) · [Build script](build.sh)
 
 ```sh
-(cd core && lake build nativeC)
 src=ports/defradb/bootstrap_collections/command_client
 out=$(mktemp -d)
-VIVE_STDLIB="$PWD/core/std" "$src/build.sh" core "$out"
+"$src/build.sh" core "$out"
 "$out/defradb-words" <<'COMMANDS'
 collection 0
 insert 0 1 11 13

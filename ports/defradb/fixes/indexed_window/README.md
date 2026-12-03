@@ -6,7 +6,7 @@ The [correction](upstream.patch) requests all candidate keys from offset zero. R
 
 ## Reproduce the failure and test the correction
 
-Start in the Vive repository root. Set `defradb_rs` to an absolute path to a Rust DefraDB repository containing the pinned commit. The commands extract a disposable copy without modifying that repository. Use Rust/Cargo 1.99.1 through Rustup’s `stable` toolchain, the upstream build dependencies and a Cargo cache populated for the pinned lockfile. The [test patch](tests.patch) adds a direct test dependency on the already resolved cursor package.
+Start in the root of this port repository. Set `defradb_rs` to an absolute path to a Rust DefraDB repository containing the pinned commit. The commands extract a disposable copy without modifying that repository. Use Rust/Cargo 1.99.1 through Rustup’s `stable` toolchain, the upstream build dependencies and a Cargo cache populated for the pinned lockfile. The [test patch](tests.patch) adds a direct test dependency on the already resolved cursor package.
 
 ```sh
 fix="$PWD/ports/defradb/fixes/indexed_window"

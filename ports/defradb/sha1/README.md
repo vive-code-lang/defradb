@@ -4,7 +4,7 @@ DefraDB’s UUIDv5 scheme hashes the 16 namespace bytes followed by the ASCII by
 
 ## Hash stdin
 
-From the Vive repository root, build the [C example](example.c) with the [Core toolchain](../../../core/README.md) and a C11 compiler. `printf` supplies the three bytes `abc` without a newline.
+From the root of the [port checkout](../../../README.md), build the [C example](example.c) with the [pinned compiler](../../../docs/compiler.md) and a C11 compiler. `printf` supplies the three bytes `abc` without a newline.
 
 Build the native exporter once with `(cd core && lake build nativeC)`.
 
@@ -32,7 +32,7 @@ Allocate a separate 92-byte writable context for each active stream. The context
 
 ## Using native compression
 
-From the same shell, add the module substitution and assembly permission to the export. Then rerun the `cc` and `printf` lines above. The [selected implementation](native_block.vive) uses [SHA-1 instructions](../../../core/std/native/sha1.vive) on supported processors and checked rounds on other processors. The context layout and streaming calls are identical.
+From the same shell, add the module substitution and assembly permission to the export. Then rerun the `cc` and `printf` lines above. The [selected implementation](native_block.vive) uses [SHA-1 instructions](https://github.com/vive-code-lang/vive/blob/5902f13e7b043a01e5a9a43a69eb13d57b6902ec/core/std/native/sha1.vive) on supported processors and checked rounds on other processors. The context layout and streaming calls are identical.
 
 ```sh
 core/.lake/build/bin/nativeC export-many "$src/sha1.vive" "$out" \

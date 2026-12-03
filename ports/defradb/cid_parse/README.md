@@ -12,7 +12,7 @@ Here the digest is `input[4..8]` and `consumed` is 8. Rust borrows the digest fr
 
 ## Generate the C and Rust bindings
 
-Run from the Vive repository root. The export writes `vive_cid_parse.c`, `vive_cid_parse.h` and `vive_cid_parse.rs` into the temporary directory.
+Run from the root of the [port checkout](../../../README.md). The export writes `vive_cid_parse.c`, `vive_cid_parse.h` and `vive_cid_parse.rs` into the temporary directory.
 
 ```sh
 (cd core && lake build nativeC)

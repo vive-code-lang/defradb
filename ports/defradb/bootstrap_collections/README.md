@@ -6,11 +6,9 @@ Use the [terminal client](command_client/README.md) for interactive commands and
 
 ## Check that collections are independent
 
-From the Vive root, use the [Core toolchain](../../../core/README.md) and a C compiler. The witness writes to handle 0 in both collections and to handle 1 in the first. It overwrites and drops the input and attempts duplicate collection creation. Reading handle 0, field 0 still gives 11 in collection 0 and 29 in collection 1. [Witness](witness.vive)
+With `nativeC` built, run the witness from the DefraDB port root. The witness writes to handle 0 in both collections and to handle 1 in the first. It overwrites and drops the input and attempts duplicate collection creation. Reading handle 0, field 0 still gives 11 in collection 0 and 29 in collection 1. [Compiler setup](../../../docs/compiler.md) · [Witness](witness.vive)
 
 ```sh
-(cd core && lake build nativeC)
-export VIVE_STDLIB="$PWD/core/std"
 native=core/.lake/build/bin/nativeC
 src=ports/defradb/bootstrap_collections
 out=$(mktemp -d)

@@ -14,13 +14,12 @@ Projections borrow the payload and refuse a different kind. The text constructor
 
 ## Check that a copy owns its text
 
-From the Vive repository root, use the [Core toolchain](../../../core/README.md) and a C compiler. The witness copies a field, clears the original and overwrites the input and scratch before reading the copy. The C caller checks text `7` versus integer 7, empty text versus null and absence, and each byte of `é中🙂`. [Witness](witness.vive) · [Caller](example.c)
+With `nativeC` built, run the C caller from the DefraDB port root. The witness copies a field, clears the original and overwrites the input and scratch before reading the copy. The C caller checks text `7` versus integer 7, empty text versus null and absence, and each byte of `é中🙂`. [Compiler setup](../../../docs/compiler.md) · [Witness](witness.vive) · [Caller](example.c)
 
 ```sh
-(cd core && lake build nativeC)
 src=ports/defradb/bootstrap_typed_fields
 out=$(mktemp -d)
-VIVE_STDLIB="$PWD/core/std" core/.lake/build/bin/nativeC export "$src/witness.vive" inspect vive_typed_inspect > "$out/witness.c"
+core/.lake/build/bin/nativeC export "$src/witness.vive" inspect vive_typed_inspect > "$out/witness.c"
 cc -std=c11 -O2 -Icore/runtime "$out/witness.c" "$src/example.c" -o "$out/example"
 "$out/example"
 ```

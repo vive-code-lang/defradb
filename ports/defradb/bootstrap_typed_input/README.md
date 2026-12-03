@@ -4,13 +4,13 @@
 
 ## Run the caller
 
-From the Vive root, use the [Core toolchain](../../../core/README.md), Clang, `ar`, Python 3 and a Rust compiler supporting edition 2024. `build.sh` generates a Rust API and links the caller against the native Vive implementation. Set `CC` or `RUSTC` to choose a compiler. [Build script](build.sh) · [Rust caller](client.rs)
+Install the port toolchain and a Rust compiler supporting edition 2024. From the DefraDB port root, build `nativeOwn` to generate the Rust API. `build.sh` links the caller against the native Vive implementation. Set `CC` or `RUSTC` to choose a compiler. [Compiler setup](../../../docs/compiler.md) · [Build script](build.sh) · [Rust caller](client.rs)
 
 ```sh
 (cd core && lake build nativeOwn)
 here=ports/defradb/bootstrap_typed_input
 work=$(mktemp -d)
-VIVE_STDLIB="$PWD/core/std" sh "$here/build.sh" "$PWD/core" "$work/build"
+sh "$here/build.sh" "$PWD/core" "$work/build"
 printf '\002\001' | "$work/build/field-input" 0 -
 ```
 

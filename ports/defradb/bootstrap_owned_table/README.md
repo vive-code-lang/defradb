@@ -6,11 +6,9 @@ A `Table` holds up to two documents at local handles 0 and 1. Each document owns
 
 The witness fills both slots from one mutable input, overwriting it between writes and dropping it before reading either row. It compares all four stored fields with the original values. Each match sets one bit in handle and field order, so four matches give 15. [Witness](witness.vive)
 
-From the Vive root, use the [Core toolchain](../../../core/README.md) and a C compiler to compare reference execution with a native executable.
+With `nativeC` built, compare reference execution with a native executable from the DefraDB port root. [Compiler setup](../../../docs/compiler.md)
 
 ```sh
-(cd core && lake build nativeC)
-export VIVE_STDLIB="$PWD/core/std"
 native=core/.lake/build/bin/nativeC
 src=ports/defradb/bootstrap_owned_table
 out=$(mktemp -d)
