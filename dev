@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Build the pinned Vive compiler and exercise the DefraDB port."""
+
+import argparse
+import importlib
+import os
+from pathlib import Path
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lake", help="Lake executable to use for compiler builds")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("build", add_help=False, help="build tools from the pinned Vive checkout")
+    consumer = commands.add_parser("consumer", help="rebuild and exercise a public consumer")
+    ports = consumer.add_subparsers(required=True)
+    defradb = ports.add_parser("defradb", add_help=False, help="rebuild the DefraDB point planner")
+    defradb.set_defaults(driver="ports.defradb.consumer")
+    replay = commands.add_parser("replay", add_help=False, help="replay or reduce a saved consumer case")
+    replay.set_defaults(driver="ports.replay")
+    args, rest = parser.parse_known_args()
+
+    root = Path(__file__).resolve().parent
+    if args.command == "build":
+        compiler = root / "deps/vive/dev"
+        options = ["--lake", args.lake] if args.lake else []
+        os.execv(sys.executable, [sys.executable, compiler, *options, "build", *rest])
+    sys.path.insert(0, str(root))
+    return importlib.import_module(args.driver).main(rest)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
