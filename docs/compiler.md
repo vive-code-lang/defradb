@@ -6,7 +6,7 @@ Each revision of this port selects a commit of the Vive compiler through the
 path, run these commands from the port checkout after cloning or pulling.
 
 ```sh
-git submodule update --init deps/vive
+git submodule update --init --depth 1 deps/vive
 ./dev build
 ```
 
