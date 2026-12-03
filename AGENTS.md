@@ -27,6 +27,11 @@ that produced it.
 
 ## Publish a change
 
+Check [earlier DefraDB issues in Vive](https://github.com/vive-code-lang/vive/issues?q=is%3Aissue%20label%3A%22area%3A%20defradb%22)
+for existing reports. Open new application issues in the
+[DefraDB port tracker](https://github.com/vive-code-lang/defradb/issues). Compiler and
+standard library issues belong in the [Vive tracker](https://github.com/vive-code-lang/vive/issues).
+
 Coordinate overlapping paths before editing. Keep temporary builds and separate
 upstream checkouts in scratch directories or `.research-cache/`. Keep
 credentials and private coordination outside the checkout.
