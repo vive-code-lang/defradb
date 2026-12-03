@@ -1,0 +1,1 @@
+../deps/vive/scripts/artifacts.py
